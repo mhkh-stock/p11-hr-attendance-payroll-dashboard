@@ -147,8 +147,9 @@ check("sheets = Dashboard, Data, Attendance, Payroll",
       str(wb.sheetnames))
 
 d = wb["Data"]
-check("Data attendance log rows = 529 incl header", d.max_row >= 529,
-      str(d.max_row))
+check("Data attendance log rows = 529 incl header",
+      d["A529"].value == "2026-10-30" and d["A530"].value is None,
+      f"A529={d['A529'].value} / A530={d['A530'].value}")
 check("Data has AttendanceLog + SalaryTable tables",
       "AttendanceLog" in d.tables and "SalaryTable" in d.tables,
       str(list(d.tables)))
