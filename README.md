@@ -38,7 +38,7 @@ is leaking.
 | `data/raw/employees_SAMPLE.csv` | 24 SAMPLE employees: department, designation, basic salary, allowances, overtime hours |
 | `src/generate_data.py` | Generates the sample CSVs (deterministic, seed 11) |
 | `src/build_workbook.py` | Builds the workbook: 4 sheets, live formulas, native chart |
-| `src/checks.py` | Data-quality checks as code — 64 checks, all passing |
+| `src/checks.py` | Data-quality checks as code — 69 checks, all passing |
 | `requirements.txt` | Pinned dependency: `openpyxl==3.1.2` (verified with Python 3.12) |
 
 ## How it fits together
@@ -105,9 +105,9 @@ data/raw/employees_SAMPLE.csv ──┘      (openpyxl)             Dashboard / 
 | Best department (attendance) | Accounts, 96.0% |
 | Weakest department (attendance) | Operations, 87.8% |
 | Net pay by department | Operations PKR 552,621 · Sales PKR 411,541 · Accounts PKR 322,428 · HR & Admin PKR 343,367 |
-| Checks | 64 passing (`python3 src/checks.py`) |
+| Checks | 69 passing (`python3 src/checks.py`) |
 
-Verification: `python3 src/checks.py` (64 checks pass — every KPI
+Verification: `python3 src/checks.py` (69 checks pass — every KPI
 recomputed independently from the CSVs, plus live-formula assertions
 on all four sheets) **and** the workbook was opened in LibreOffice,
 which calculated every formula: Dashboard shows 92.71% attendance,

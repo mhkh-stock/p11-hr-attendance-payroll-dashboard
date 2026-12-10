@@ -35,6 +35,6 @@ CityWorks Pvt Ltd, 24 employees, October 2026, 22 working days,
 92.71% attendance, PKR 1,726,205 gross pay and PKR 1,629,957 net
 pay, top absentee Shahid Iqbal (6 absences, PKR 8,772 deducted),
 Operations the weakest department (87.8% vs Accounts' 96.0%),
-64 automated checks passing, and every formula value verified by
+69 automated checks passing, and every formula value verified by
 recalculation. The sample workbook is the demo the buyer sees
 before ordering.

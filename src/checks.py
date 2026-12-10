@@ -199,6 +199,43 @@ check("Payroll total row is SUM formulas",
 check("Payroll gross = basic + allowances + OT in all rows",
       all(p.cell(row=r, column=11).value == f"=E{r}+F{r}+G{r}+J{r}"
           for r in range(3, 27)))
+check("Payroll every formula column matches its row pattern in all 24 rows",
+      all(p.cell(row=r, column=c).value == pat.format(r=r)
+          for r in range(3, 27)
+          for c, pat in {
+              5: "=INDEX(Data!$K:$K,MATCH($A{r},Data!$G:$G,0))",
+              6: "=INDEX(Data!$L:$L,MATCH($A{r},Data!$G:$G,0))",
+              7: "=INDEX(Data!$M:$M,MATCH($A{r},Data!$G:$G,0))",
+              8: "=INDEX(Data!$N:$N,MATCH($A{r},Data!$G:$G,0))",
+              9: "=ROUND(E{r}/208,2)",
+              10: "=ROUND(H{r}*I{r}*1.5,0)",
+              12: "=INDEX(Attendance!F:F,MATCH($A{r},Attendance!$A:$A,0))",
+              13: "=INDEX(Attendance!G:G,MATCH($A{r},Attendance!$A:$A,0))",
+              14: "=INDEX(Attendance!I:I,MATCH($A{r},Attendance!$A:$A,0))",
+              15: "=ROUND(E{r}/26,0)",
+              16: "=FLOOR(L{r}/3,1)*O{r}",
+              17: "=ROUND(M{r}*0.5*O{r},0)",
+              18: "=N{r}*O{r}",
+              19: "=ROUND(E{r}*0.01,0)",
+              20: "=ROUND(IF(K{r}<=50000,0,IF(K{r}<=100000,(K{r}-50000)*0.05,"
+                   "2500+(K{r}-100000)*0.1)),0)",
+              21: "=SUM(P{r}:T{r})",
+          }.items()))
+check("Payroll total row is SUM formulas in every money column",
+      all(p.cell(row=27, column=c).value == f"=SUM({chr(64 + c)}3:{chr(64 + c)}26)"
+          for c in (5, 6, 7, 8, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22)))
+check("Data salary table matches the employees CSV on all 24 rows",
+      all([d.cell(row=2 + i, column=c).value for c in range(7, 15)] ==
+          [e["employee_id"], e["employee_name"], e["department"],
+           e["designation"], int(e["basic_salary_pkr"]),
+           int(e["transport_allowance_pkr"]),
+           int(e["medical_allowance_pkr"]), int(e["overtime_hours"])]
+          for i, e in enumerate(emp)))
+check("Data attendance log matches the attendance CSV on all 528 rows",
+      all([d.cell(row=2 + i, column=c).value for c in range(1, 6)] ==
+          [row["date"], row["employee_id"], row["employee_name"],
+           row["department"], row["status"]]
+          for i, row in enumerate(att)))
 
 db = wb["Dashboard"]
 check("Dashboard employees is a COUNTA formula",
@@ -227,6 +264,14 @@ check("Dashboard lowest-attendance name is INDEX/MATCH on MIN over the same rang
 check("Dashboard dept table Present is a COUNTIFS formula",
       isinstance(db["C27"].value, str) and "COUNTIFS" in db["C27"].value
       and '"Present"' in db["C27"].value, str(db["C27"].value))
+check("Dashboard dept table: every formula column matches in all 4 dept rows",
+      all(db.cell(row=r, column=2).value == f"=COUNTIF(Attendance!$C$3:$C$26,$A{r})"
+          and all(db.cell(row=r, column=c).value ==
+                  f'=COUNTIFS(Data!$D$2:$D$529,$A{r},Data!$E$2:$E$529,"{st}")'
+                  for c, st in [(3, "Present"), (4, "Late"), (5, "Half-day"),
+                                (6, "Leave"), (7, "Absent")])
+          and db.cell(row=r, column=8).value == f"=(C{r}+D{r}+0.5*E{r})/(B{r}*22)"
+          for r in range(27, 31)))
 check("Dashboard has a bar chart", len(db._charts) == 1,
       f"{len(db._charts)} charts")
 
