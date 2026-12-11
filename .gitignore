@@ -7,3 +7,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 ~$*.xlsx
+
+# Local databases — rebuilt by the scripts, never committed
+*.db
+*.sqlite
+*.sqlite3
